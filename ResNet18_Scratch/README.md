@@ -30,10 +30,10 @@ NOTE: This project should work with any python version 3.12 or higher (according
 
 ## Step 2 - Run the Notebooks
 
-1. Run all cells (in order) in 01_data_download_and_preprocessing.ipynb. The fashion product images dataset will be downloaded from kaggle and preprocssed. The dataset could not be included in this folder's files because it is too large (~23GB), so it will be downloaded and stored in the correct location when running the notebook for the first time.
+1. Run all cells (in order) in 01_data_download_and_preprocessing.ipynb. The fashion product images dataset will be downloaded from kaggle and preprocssed. The dataset could not be included in this folder's files in the repository because it is too large (~23GB), so it will be downloaded and stored in the "fashion_dataset" folder (in ResNet18_Scratch) when running the notebook for the first time.
 
 Time: This takes around 15 minutes depending on internet speed. Once the dataset is downloaded, re-running the notebook will not re-download it.
 
-2. Run all cells (in order) in 02_model_training_and_evaluation.ipynb. This notebook handels training and evaluating the ResNet-18 models (skips and no-skips). For each model, the notebook outputs the training and validation loss curve, macro f1-score on the test set, and confusion matrix. The model checkpoints are saved to the model_checkpoints folder, so this notebook will use those checkpoints if available, instead of training again. If you want the model to train from scratch, just delete the model_checkpoints folder and re-run 02_model_training_and_evaluation.ipynb. The training and evaluation should produce similar results though, since the same seed is used every time.
+2. Run all cells (in order) in 02_model_training_and_evaluation.ipynb. This notebook handels training and evaluating the ResNet-18 models (skips and no-skips). For each model, the notebook outputs the training and validation loss curve, macro f1-score on the test set, and confusion matrix. The trained model checkpoints are already saved to the model_checkpoints folder (in ResNet18_Scratch), so this notebook will use those checkpoints, instead of training again. If you want the model to train from scratch, just delete the model_checkpoints folder and re-run 02_model_training_and_evaluation.ipynb. The training and evaluation should produce similar results though, since the same seed is used every time.
 
 Time: Training both models took around 20 minutes total on my Macbook pro's GPU (using MPS). CPU will likely be slower, and CUDA will likely be faster.
