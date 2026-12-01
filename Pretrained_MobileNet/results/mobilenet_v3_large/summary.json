@@ -1,0 +1,7 @@
+{
+  "best_epoch": 14,
+  "best_val_macro_f1": 0.9034093741929309,
+  "training_seconds": 7785.866092666984,
+  "total_parameters": 4231495,
+  "trainable_parameters": 3439007
+}
