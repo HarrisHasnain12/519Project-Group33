@@ -14,7 +14,7 @@ python -m pip install -r 00_requirements.txt
 python -m jupyterlab
 ```
 
-Use the Python kernel from that environment for all three notebooks. In VS Code, open `Pretrained_MobileNet/` and select the same interpreter in the notebook kernel picker. Training automatically selects Apple MPS, CUDA, or CPU according to availability.
+Use the Python kernel from that environment for all four notebooks. In VS Code, open `Pretrained_MobileNet/` and select the same interpreter in the notebook kernel picker. Training automatically selects Apple MPS, CUDA, or CPU according to availability.
 
 ## 2. Download and verify the dataset
 
@@ -25,6 +25,8 @@ If you already have the dataset, place `styles.csv` and the `images/` folder tog
 ## 3. Generate the train, validation, and test splits
 
 Run all cells in `02_data_preprocessing.ipynb`. The notebook filters article types, assigns labels, and creates a stratified 70/15/15 split with seed 42. It writes `split_manifest.csv` and `class_counts.csv` under `fashion_dataset/`. Check for **24,303 training**, **5,208 validation**, and **5,208 test** images across **23 classes**. The final cell previews a normalized RGB tensor with shape `(3, 128, 96)`.
+
+To reproduce the reported test results using the supplied checkpoint, continue directly to section 6. Run notebook 03 if you want to train a new model.
 
 ## 4. Fine-tune the model
 
@@ -46,4 +48,24 @@ The training cell prints its timestamped output directory under `fashion_dataset
 | `summary.json` | Best epoch, best validation macro-F1, total training time, and parameter counts |
 | `loss_curves.png` | Training and validation loss by epoch |
 
-Use the checkpoint and metrics from the same run directory when comparing models. Notebook 03 reports validation performance. The test split in the manifest is reserved for final evaluation.
+The reported run is saved in [results/mobilenet_v3_large/](results/mobilenet_v3_large/). Epoch 14 had the highest validation macro-F1 (0.9034). The run took 2 h 9 min 46 s including validation, with 3,439,007 trainable parameters out of 4,231,495 total.
+
+## 6. Evaluate the saved checkpoint on the test set
+
+After preparing the dataset and split in sections 2 and 3, open [04_test_evaluation.ipynb](04_test_evaluation.ipynb) and run its three code cells in order.
+
+1. The first cell loads `results/mobilenet_v3_large/best.pt` and checks the split manifest hash and class labels against the checkpoint. For the supplied model, expect **epoch 14**, **5,208 test images**, and **23 classes**.
+2. The second cell applies the saved image size and normalization settings, runs inference, and prints the held-out test metrics.
+3. The third cell saves the metrics and figures under [results/mobilenet_v3_large/test/](results/mobilenet_v3_large/test/) and prints the five most frequent misclassifications by image count.
+
+To evaluate a new run from notebook 03, change the `results` path in the first cell of notebook 04 to that run’s timestamped directory containing `best.pt`. Its test outputs will be written to a `test/` folder inside that directory.
+
+| Test metric | Reported value |
+| --- | ---: |
+| Accuracy | 0.9182 |
+| Macro precision | 0.9061 |
+| Macro recall | 0.9034 |
+| Macro F1 | 0.9040 |
+| Cross-entropy loss | 0.4788 |
+
+Use [metrics.json](results/mobilenet_v3_large/test/metrics.json) for the full-precision results and [per_class.csv](results/mobilenet_v3_large/test/per_class.csv) for precision, recall, F1, and support by article type. The [confusion matrix figure](results/mobilenet_v3_large/test/confusion_matrix.png) shows the fraction of each actual class assigned to each predicted class. The [counts CSV](results/mobilenet_v3_large/test/confusion_matrix_counts.csv) gives the corresponding image counts, with actual classes in rows and predictions in columns.
