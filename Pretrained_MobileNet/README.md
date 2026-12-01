@@ -4,17 +4,16 @@ These notebooks fine-tune an ImageNet-pretrained MobileNetV3-Large to predict a 
 
 ## 1. Set up the environment
 
-From the repository root, run the following commands in a macOS or Linux terminal with Python 3.13 installed. Create the environment once.
+1. Open a terminal in `Pretrained_MobileNet`, the folder containing `00_requirements.txt`.
+2. Create a Python 3.13 virtual environment and activate it in that terminal.
+3. Run these commands to install the dependencies and launch JupyterLab.
 
-```bash
-cd Pretrained_MobileNet
-python3.13 -m venv ~/.venvs/ensf519-mobilenet
-source ~/.venvs/ensf519-mobilenet/bin/activate
-python -m pip install -r 00_requirements.txt
-python -m jupyterlab
-```
+   ```sh
+   python -m pip install -r 00_requirements.txt
+   python -m jupyterlab
+   ```
 
-Use the Python kernel from that environment for all four notebooks. In VS Code, open `Pretrained_MobileNet/` and select the same interpreter in the notebook kernel picker. Training automatically selects Apple MPS, CUDA, or CPU according to availability.
+Use the same environment as the kernel for all four notebooks.
 
 ## 2. Download and verify the dataset
 
@@ -30,10 +29,10 @@ To reproduce the reported test results using the supplied checkpoint, continue d
 
 ## 4. Fine-tune the model
 
-Open `03_train_mobilenet.ipynb` and run its three code cells in order.
+In `03_train_mobilenet.ipynb`, run **Setup**, then **Full training**. The first model load downloads the pretrained weights.
 
 1. **Setup** prints the device, split sizes, and class count. On an Apple GPU the device should read `mps`.
-2. **GPU smoke test** downloads the pretrained weights on first use and runs one training step. With the default settings, look for `Smoke test passed` and a logits shape of `(64, 23)`.
+2. **GPU smoke test (optional)** runs one training step on a separate model to check your device and classifier. With the default settings, look for `Smoke test passed` and a logits shape of `(64, 23)`.
 3. **Full training** starts a fresh 15-epoch run from the pretrained weights. Each epoch prints training loss, validation loss, validation macro-F1, and elapsed seconds. Keep the dataset drive connected throughout the run.
 
 ## 5. Find the checkpoint and training results
