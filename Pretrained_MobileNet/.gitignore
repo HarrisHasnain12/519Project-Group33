@@ -1,3 +1,5 @@
 /fashion_dataset/
 /.ipynb_checkpoints/
 .DS_Store
+._*
+/03_train_mobilenet.ipynb
